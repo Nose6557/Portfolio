@@ -1237,14 +1237,31 @@ a.work-row:hover .work-row__thumb{ border-color: var(--color-label); }
 .resume-entry__years{ color: var(--print-tertiary); white-space: nowrap; }
 .resume-entry__org{ color: var(--print-tertiary); margin: 8px 0 8px; }
 
-.resume-print-hint{
-  max-width: 794px; margin: 0 auto clamp(16px,3vw,24px);
-  color: var(--color-label-secondary); text-align: center;
+.resume-page{ flex-direction: column; align-items: center; }
+.resume-save{
+  width: 100%; max-width: 794px; min-height: 44px;
+  margin-bottom: 8px; padding: 0;
+  background: none; border: 0; cursor: pointer; text-align: left;
+  color: var(--color-label);
+  font: var(--fw-regular) var(--fs-title)/var(--title-lh) var(--font-sans);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+}
+/* On a phone it is a page to read, not a sheet to print: web sizes, contacts
+   on the left edge. Printing keeps the A4 sizes. */
+@media screen and (max-width: 639px){
+  .resume{
+    --fs-print-title: 1.125rem; --fs-print-body: 1rem; --fs-print-label: .75rem;
+    --print-ls-label: .04em;
+    padding: 32px 24px;
+  }
+  .resume__contact{ text-align: left; }
+  .resume__contact a{ display: inline-block; padding-block: 8px; }
+  .resume-entry__row{ align-items: baseline; }
 }
 
 @media print{
   @page{ margin: 1.2cm; }
-  .site-nav, .site-footer, .contacts, .resume-print-hint, .skip-link{ display: none !important; }
+  .site-nav, .site-footer, .contacts, .resume-save, .skip-link{ display: none !important; }
   .page-cover{ min-height: 0 !important; }
   .resume-page{ background: var(--print-bg); padding: 0; }
   .resume{ max-width: none; padding: 0; }
@@ -1630,6 +1647,20 @@ html[data-page-end="true"] body.redesign{ background: var(--color-bg-inverse); }
   }
 }
 
+/* ---- Контакт: mail right under the title, not only in the footer --------- */
+.page-hero__mail{ margin-top: var(--gap-32); }
+.page-hero__mail a{
+  display: inline-block; padding-block: 8px;
+  font: var(--fw-regular) var(--fs-h3)/var(--h3-lh) var(--font-sans);
+  letter-spacing: var(--h3-ls);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Кейс: «← усі роботи» sits below the fixed header, not under it ------ */
+.redesign .case-header{ padding-top: 88px; }
+.case-header a{ padding-block: 10px; }
+
 @media (max-width: 1199px){
   .about-hero{ grid-template-columns: 1fr 240px; }
 }
@@ -1639,11 +1670,24 @@ html[data-page-end="true"] body.redesign{ background: var(--color-bg-inverse); }
 @media (max-width: 1023px){
   .redesign .site-nav__links{ display: none; }
   .redesign .nav-toggle{ display: inline-flex; }
+
+  /* Phones and tablets: the header leaves while you read down and returns on
+     scroll up — on a white bar then, so it never overprints the text. At the
+     very top it stays transparent. */
+  .redesign .site-nav{ transition: transform .28s var(--ease-out); }
+  .redesign .site-nav[data-hidden="true"]:not(:has(:focus-visible)){ transform: translateY(-101%); }
+  .redesign .site-nav[data-scrolled="true"]{
+    --color-label: var(--gray-900);
+    mix-blend-mode: normal;
+    background: var(--color-bg);
+  }
 }
 @media (max-width: 767px){
   .redesign{ --gutter: var(--gap-24); }
   .redesign :is(.page-hero, .case-hero, .error-page){ padding-top: 120px; }
   .redesign .page-hero{ padding-bottom: 72px; }
+  .redesign .case-header + main .case-hero{ padding-top: 48px; }
+  .redesign .resume-page{ padding-top: 88px; }
   .about-hero{ grid-template-columns: 1fr; }
   .about-hero__photo{ max-width: 336px; }
 }

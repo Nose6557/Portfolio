@@ -18,11 +18,16 @@
     let lastY = window.scrollY;
     let ticking = false;
     const onScroll = () => {
-      const y = window.scrollY;
+      /* Clamped: the iOS rubber-band at either end must not read as a
+         change of direction. */
+      const end = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.min(Math.max(window.scrollY, 0), end);
       const menuOpen = document.querySelector("[data-mobile-menu]")?.dataset.open === "true";
+      ticking = false;
+      nav.dataset.scrolled = String(y > 8);
+      if (Math.abs(y - lastY) < 4 && y > nav.offsetHeight) return;   /* a resting finger jitters */
       nav.dataset.hidden = String(!menuOpen && y > lastY && y > nav.offsetHeight);
       lastY = y;
-      ticking = false;
     };
     window.addEventListener("scroll", () => {
       if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
@@ -68,6 +73,9 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && menu?.dataset.open === "true") setMenu(false);
   });
+
+  /* Résumé: «Зберегти PDF» opens the system print sheet */
+  document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
 
   /* ---------------------------------------------------------------------
      Reading progress bar (case pages)

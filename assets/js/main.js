@@ -31,21 +31,16 @@
   }
 
   /* ---------------------------------------------------------------------
-     Mobile menu
+     Mobile fullscreen menu
 
-     The panel grows out of the button: its transform-origin is set to the
+     It grows out of the button: its transform-origin is set to the
      button's centre, measured on every open. offsetLeft/offsetTop ignore
-     the closed state's scale, so they give the panel's final position.
+     the closed state's scale, so they give the menu's final position.
   --------------------------------------------------------------------- */
   const menu = document.querySelector("[data-mobile-menu]");
   const openBtn = document.querySelector("[data-menu-open]");
   const closeBtn = document.querySelector("[data-menu-close]");
 
-  const scrim = document.createElement("div");
-  scrim.className = "mobile-menu-scrim";
-  scrim.hidden = true;
-  if (menu) menu.before(scrim);
-  scrim.addEventListener("click", () => setMenu(false));
   openBtn?.setAttribute("aria-expanded", "false");
 
   const setMenu = (open) => {
@@ -55,7 +50,6 @@
       menu.style.setProperty("--menu-x", `${b.left + b.width / 2 - menu.offsetLeft}px`);
       menu.style.setProperty("--menu-y", `${b.top + b.height / 2 - menu.offsetTop}px`);
     }
-    scrim.hidden = !open;
     openBtn?.setAttribute("aria-expanded", String(open));
     menu.dataset.open = String(open);
     document.body.style.overflow = open ? "hidden" : "";

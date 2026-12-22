@@ -18,16 +18,11 @@
     let lastY = window.scrollY;
     let ticking = false;
     const onScroll = () => {
-      /* Clamped: the iOS rubber-band at either end must not read as a
-         change of direction. */
-      const end = document.documentElement.scrollHeight - window.innerHeight;
-      const y = Math.min(Math.max(window.scrollY, 0), end);
+      const y = window.scrollY;
       const menuOpen = document.querySelector("[data-mobile-menu]")?.dataset.open === "true";
-      ticking = false;
-      nav.dataset.scrolled = String(y > 8);
-      if (Math.abs(y - lastY) < 4 && y > nav.offsetHeight) return;   /* a resting finger jitters */
       nav.dataset.hidden = String(!menuOpen && y > lastY && y > nav.offsetHeight);
       lastY = y;
+      ticking = false;
     };
     window.addEventListener("scroll", () => {
       if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }

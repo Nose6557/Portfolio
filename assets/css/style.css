@@ -619,8 +619,8 @@ a.work-row:focus-visible .work-row__title span{
   .nav-toggle{ display: inline-flex; }
 }
 
-/* Mobile fullscreen menu. Grows out of the «Меню» button and folds back into
-   it: main.js measures the button on open and sets --menu-x / --menu-y, the
+/* Mobile fullscreen menu. Grows out of the «Меню» button and fades out on
+   close: main.js measures the button on open and sets --menu-x / --menu-y, the
    point it grows from. Closed, it must be visibility: hidden, not just moved
    or shrunk: iOS Safari tints its bars with fixed layers at the screen edge. */
 .mobile-menu{
@@ -638,7 +638,8 @@ a.work-row:focus-visible .work-row__title span{
   border-radius: 120px;
   opacity: 0;
   visibility: hidden;
-  transition: transform .3s cubic-bezier(.4, 0, .2, 1), border-radius .3s ease, opacity .2s ease .08s, visibility 0s .3s;
+  /* Closing: fades out in place; shape and size reset once it is invisible */
+  transition: opacity .2s ease, transform 0s .2s, border-radius 0s .2s, visibility 0s .2s;
 }
 .mobile-menu[data-open="true"]{
   transform: none;
@@ -1065,13 +1066,6 @@ a.work-row:hover .work-row__thumb{ border-color: var(--color-label); }
 /* ==========================================================================
    Case page
    ========================================================================== */
-.case-header{
-  padding: 16px var(--gutter);
-  border-bottom: 1px solid var(--color-separator);
-  display: flex; align-items: center; justify-content: space-between;
-  color: var(--color-label-secondary);
-}
-.case-header a{ color: var(--color-label); }
 
 .case-hero{ padding: clamp(48px,10vw,80px) var(--gutter) 0; }
 .case-hero__kicker{ margin-bottom: 32px; }
@@ -1511,7 +1505,7 @@ html[data-page-end="true"] body.redesign{ background: var(--color-bg-inverse); }
 }
 .redesign .site-nav[data-hidden="true"]{ transform: none; }   /* stays visible */
 .redesign .site-nav__row{
-  padding-block: var(--gap-16);
+  padding-block: 12px;
   color: var(--color-label);
   align-items: center;
 }
@@ -1566,7 +1560,7 @@ html[data-page-end="true"] body.redesign{ background: var(--color-bg-inverse); }
 }
 @media (max-width: 767px){
   .redesign .wrap{ padding-inline: var(--gap-24); }
-  .redesign .site-nav__row{ padding-block: var(--gap-24); }   /* хедер на телефонах */
+  .redesign .site-nav__row{ padding-block: 8px; }   /* хедер на телефонах */
   .redesign .hero{ padding-block: 120px 96px; }   /* top clears the fixed header (86px) */
   .redesign .projects{ padding-block: 48px; }
   .redesign .projects__inner{ gap: var(--gap-40); }
@@ -1650,9 +1644,19 @@ html[data-page-end="true"] body.redesign{ background: var(--color-bg-inverse); }
   overflow-wrap: anywhere;
 }
 
-/* ---- Кейс: «← усі роботи» sits below the fixed header, not under it ------ */
-.redesign .case-header{ padding-top: 88px; }
-.case-header a{ padding-block: 10px; }
+/* ---- Кейс: breadcrumbs right under the fixed header ---------------------- */
+.breadcrumbs{ padding: 80px var(--gutter) 0; }
+.breadcrumbs ol{
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-wrap: wrap; align-items: center;
+  font: var(--fw-regular) var(--fs-body)/var(--body-lh) var(--font-sans);
+  color: var(--color-label-secondary);
+}
+.breadcrumbs li + li::before{ content: '/'; margin-inline: 8px; color: var(--color-label-tertiary); }
+.breadcrumbs a{ display: inline-block; padding-block: 10px; }
+.breadcrumbs a:hover{ color: var(--color-label); }
+.breadcrumbs [aria-current]{ color: var(--color-label); }
+.redesign .breadcrumbs + main .case-hero{ padding-top: 72px; }
 
 @media (max-width: 1199px){
   .about-hero{ grid-template-columns: 1fr 240px; }
@@ -1663,24 +1667,15 @@ html[data-page-end="true"] body.redesign{ background: var(--color-bg-inverse); }
 @media (max-width: 1023px){
   .redesign .site-nav__links{ display: none; }
   .redesign .nav-toggle{ display: inline-flex; }
-
-  /* Phones and tablets: the header leaves while you read down and returns on
-     scroll up — on a white bar then, so it never overprints the text. At the
-     very top it stays transparent. */
-  .redesign .site-nav{ transition: transform .28s var(--ease-out); }
-  .redesign .site-nav[data-hidden="true"]:not(:has(:focus-visible)){ transform: translateY(-101%); }
-  .redesign .site-nav[data-scrolled="true"]{
-    --color-label: var(--gray-900);
-    mix-blend-mode: normal;
-    background: var(--color-bg);
-  }
 }
 @media (max-width: 767px){
   .redesign{ --gutter: var(--gap-24); }
   .redesign :is(.page-hero, .case-hero, .error-page){ padding-top: 120px; }
   .redesign .page-hero{ padding-bottom: 72px; }
-  .redesign .case-header + main .case-hero{ padding-top: 48px; }
-  .redesign .resume-page{ padding-top: 88px; }
+  .breadcrumbs{ padding-top: 60px; }
+  .redesign .breadcrumbs + main .case-hero{ padding-top: 40px; }
+  .redesign .resume-page{ padding-top: 72px; }
+  .redesign .mobile-menu{ padding-top: 12px; }   /* the name stays put when the menu opens */
   .about-hero{ grid-template-columns: 1fr; }
   .about-hero__photo{ max-width: 336px; }
 }

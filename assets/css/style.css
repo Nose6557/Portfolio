@@ -305,6 +305,7 @@ button:focus-visible,
 .decision__fork,
 .hero__lead,
 .page-hero__lede,
+.about-experience__text,
 .work-nda__title,
 .case-constraints__item-title{
   font: var(--fw-regular) var(--fs-title)/var(--title-lh) var(--font-sans);
@@ -1179,6 +1180,7 @@ a.work-row:hover .work-row__thumb{ border-color: var(--color-label); }
 
 .about-experience{ padding: clamp(48px,8vw,72px) var(--gutter) 0; }
 .about-experience__kicker{ margin-bottom: 24px; }
+.about-experience__text{ max-width: 32em; }
 .exp-row{
   border-top: 1px solid var(--color-separator);
   display: grid; gap: 8px 24px;
